@@ -60,8 +60,11 @@ async def boss_message(message: Message):
     if not message.text:
         return
 
-    if '?' not in message.text or len(message.text.strip()) < 5:
-        return
+   is_reply_question = message.text.strip() == "?" and message.reply_to_message is not None
+is_regular_question = "?" in message.text and len(message.text.strip()) >= 5
+
+if not (is_reply_question or is_regular_question):
+    return
 
     print(f"[LOG] Сообщение шефа: {message.text} ({message.message_id})")
 
