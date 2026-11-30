@@ -3,7 +3,9 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.types import Message
 from aiogram.filters import BaseFilter
 
-API_TOKEN = '8681478738:AAFbHzckzVQdEqRdHsgmtqjwRoKnHTnaAlg'
+import os
+
+API_TOKEN = os.environ["BOT_TOKEN"]
 BOSS_ID = 746633664
 
 bot = Bot(token=API_TOKEN)
